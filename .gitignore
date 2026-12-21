@@ -35,3 +35,7 @@ work/
 
 *.ddb
 *.csv
+/build/
+/ula_top_tb
+*.cf
+*.ghw

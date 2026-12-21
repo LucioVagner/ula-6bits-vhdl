@@ -1,7 +1,8 @@
--- tamo comparando tamo comparando
+
 
 library ieee;
 use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity comparators_unit is
 	port(
@@ -31,9 +32,7 @@ begin
 		--se a é negativo e b positivo o A é menor else
 		-- a gente compara a magnitude que são os bits que sobraram excluindo sinal
 		
-		me   <= '1' when (a(5) = '1' and b(5) = '0') else
-            '1' when (a(5) = b(5) and a(4 downto 0) < b(4 downto 0)) else
-            '0';
+		me <= '1' when signed(a) < signed(b) else '0';
 
 end architecture;
 		
