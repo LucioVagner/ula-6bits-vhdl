@@ -9,7 +9,6 @@ entity ula_top is
 
         pin_S   : out std_logic_vector(5 downto 0);
 
-        -- as flag dos guri
         flag_overflow  : out std_logic;
         flag_zero      : out std_logic;
         flag_negativo  : out std_logic;
@@ -21,7 +20,6 @@ entity ula_top is
         hex_a_dez   : out std_logic_vector(6 downto 0);
         hex_a_uni   : out std_logic_vector(6 downto 0);
 
-        -- Display do Bzin 
         led_sinal_b : out std_logic;
         hex_b_dez   : out std_logic_vector(6 downto 0);
         hex_b_uni   : out std_logic_vector(6 downto 0);
@@ -223,8 +221,6 @@ begin
         saida3  => hex_s_uni
     );
 
-    
-    -- oia as saidas finais ai 
     pin_S <= wire_s_final;
     flag_overflow <= wire_ov_arith when (pin_sel = "0000" or pin_sel = "0001" or pin_sel = "1100" or pin_sel = "1101") else 
                      wire_ov_shift when (pin_sel = "0110" or pin_sel = "1010") else
